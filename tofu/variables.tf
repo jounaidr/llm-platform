@@ -1,3 +1,5 @@
+# Infra identity 
+
 variable "vm_name" {
   description = "LLM VM Name"
   type = string
@@ -19,4 +21,12 @@ variable "image" {
 variable "keypair" {
   description = "OpenStack SSH keypair"
   type = string
+}
+
+# Model storage
+
+variable "model_volume_size" {
+  description = "Size of Cinder volume in GB for model weights"
+  type = number
+  default = 100
 }
