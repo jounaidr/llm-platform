@@ -1,0 +1,22 @@
+variable "vm_name" {
+  description = "LLM VM Name"
+  type = string
+  default = "llm-server"
+}
+
+variable "flavor" {
+  description = "OpenStack VM flavor"
+  type = string
+  default = "g-a4000.x1"
+}
+
+variable "image" {
+  description = "Base OS image name"
+  type = string
+  default = "ubuntu-jammy-22.04-nogui"
+}
+
+variable "keypair" {
+  description = "OpenStack SSH keypair"
+  type = string
+}
