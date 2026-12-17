@@ -30,3 +30,11 @@ variable "model_volume_size" {
   type = number
   default = 100
 }
+
+# Network
+
+variable "network" {
+  description = "OpenStack network"
+  type = string
+  default = "Internal"
+}
