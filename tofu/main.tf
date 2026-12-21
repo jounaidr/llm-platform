@@ -27,3 +27,10 @@ data "openstack_networking_secgroup_v2" "https" {
 data "openstack_networking_secgroup_v2" "ssh" {
   name = "SSH"
 }
+
+# Models volume
+
+resource "openstack_blockstorage_volume_v3" "models" {
+  name = "${var.vm_name}-models"
+  size = var.model_volume_size
+}
