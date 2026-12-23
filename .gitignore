@@ -21,3 +21,6 @@ venv/
 *.key
 *.env
 clouds.yaml
+
+# User local AGENTS.md
+AGENTS.md
