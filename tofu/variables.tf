@@ -2,39 +2,39 @@
 
 variable "vm_name" {
   description = "LLM VM Name"
-  type = string
-  default = "llm-server"
+  type        = string
+  default     = "llm-server"
 }
 
 variable "flavor" {
   description = "OpenStack VM flavor"
-  type = string
-  default = "g-a4000.x1"
+  type        = string
+  default     = "g-a4000.x1"
 }
 
 variable "image" {
   description = "Base OS image name"
-  type = string
-  default = "ubuntu-jammy-22.04-nogui"
+  type        = string
+  default     = "ubuntu-jammy-22.04-nogui"
 }
 
 variable "keypair" {
   description = "OpenStack SSH keypair"
-  type = string
+  type        = string
 }
 
 # Model storage
 
 variable "model_volume_size" {
   description = "Size of Cinder volume in GB for model weights"
-  type = number
-  default = 100
+  type        = number
+  default     = 100
 }
 
 # Network
 
 variable "network" {
   description = "OpenStack network"
-  type = string
-  default = "Internal"
+  type        = string
+  default     = "Internal"
 }
