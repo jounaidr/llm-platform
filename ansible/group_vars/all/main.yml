@@ -1,0 +1,19 @@
+# Model serving
+model_backend: ollama # ollama/vllm
+model_volume_path: /models
+models:
+  - codestral:22b
+
+# User mode for parallelism and auth settings
+user_mode: single # single/multi
+
+# Service ports
+ollama_port: 11434
+webui_port: 3000
+grafana_port: 3001
+prometheus_port: 9090 # internal only
+dcgm_port: 9400 # internal only
+
+# Performance config per user_mode
+ollama_ctx_size: 8192
+ollama_num_parallel: "{{ 1 if user_mode == 'single' else 4 }}"
