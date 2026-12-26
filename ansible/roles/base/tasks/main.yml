@@ -41,13 +41,13 @@
     mode: "0755"
 
 - name: Format Cinder volume if not already formatted
-  ansible.builtin.command: mkfs.ext4 {{ model_volume_path }}
-  when: ansible_devices[model_volume_path | basename].partitions == {}
+  ansible.builtin.command: mkfs.ext4 {{ model_volume_device }}
+  when: ansible_devices[model_volume_device | basename].partitions == {}
   changed_when: true
 
 - name: Mount Cinder volume for models
   ansible.posix.mount:
     path: "{{ model_volume_path }}"
-    src: /dev/sdb # Change if different mount point
+    src: "{{ model_volume_device }}"
     fstype: ext4
     state: mounted
