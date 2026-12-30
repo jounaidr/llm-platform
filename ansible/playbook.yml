@@ -1,0 +1,10 @@
+- hosts: llm_servers
+  become: true
+  gather_facts: true
+  roles:
+    - base
+    - nvidia
+    - model_server
+    - monitoring
+    - webui
+    - proxy
