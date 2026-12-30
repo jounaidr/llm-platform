@@ -7,7 +7,7 @@ models:
 # Application data
 appdata_path: /appdata
 
-# User mode for parallelism and auth settings
+# User mode for performance tuning (parallelism,context,etc)
 user_mode: single # single/multi
 
 # Service ports
