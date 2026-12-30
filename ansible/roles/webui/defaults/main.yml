@@ -1,3 +1,2 @@
 webui_image: ghcr.io/open-webui/open-webui:main
 webui_container_name: open-webui
-webui_data_dir: "{{ appdata_path }}/webui"

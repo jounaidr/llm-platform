@@ -1,9 +1,3 @@
-- name: Create webui data directory
-  ansible.builtin.file:
-    path: "{{ webui_data_dir }}"
-    state: directory
-    mode: "0755"
-
 - name: Start Open WebUI container
   community.docker.docker_container:
     name: "{{ webui_container_name }}"
@@ -11,7 +5,7 @@
     state: started
     restart_policy: unless-stopped
     volumes:
-      - "{{ webui_data_dir }}:/app/backend/data"
+      - "{{ appdata_path }}/webui:/app/backend/data"
     ports:
       - "127.0.0.1:{{ webui_port }}:8080"
     environment:

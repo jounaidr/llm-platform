@@ -69,3 +69,14 @@
     src: "{{ appdata_volume_device }}"
     fstype: ext4
     state: mounted
+
+- name: Create appdata subdirectories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ appdata_path }}/caddy"
+    - "{{ appdata_path }}/webui"
+    - "{{ appdata_path }}/grafana"
+    - "{{ appdata_path }}/prometheus"
