@@ -9,6 +9,8 @@
     - "{{ monitoring_dir }}/grafana/provisioning/datasources"
     - "{{ monitoring_dir }}/grafana/provisioning/dashboards"
     - "{{ monitoring_dir }}/grafana/dashboards"
+    - "{{ appdata_path }}/grafana"
+    - "{{ appdata_path }}/prometheus"
 
 - name: Template Prometheus config
   ansible.builtin.template:
