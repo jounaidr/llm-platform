@@ -4,6 +4,9 @@
     image: "{{ ollama_image }}"
     state: started
     restart_policy: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: "{{ ollama_num_parallel }}"
+      OLLAMA_CTX_SIZE: "{{ ollama_ctx_size }}"
     volumes:
       - "{{ model_volume_path }}:/root/.ollama"
     ports:
