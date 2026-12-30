@@ -1,0 +1,7 @@
+galaxy_info:
+  role_name: proxy
+  description: Caddy reverse proxy with TLS
+  min_ansible_version: "2.15"
+dependencies:
+  - role: webui
+  - role: monitoring
