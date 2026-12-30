@@ -51,3 +51,21 @@
     src: "{{ model_volume_device }}"
     fstype: ext4
     state: mounted
+
+- name: Create appdata mount point
+  ansible.builtin.file:
+    path: "{{ appdata_path }}"
+    state: directory
+    mode: "0755"
+
+- name: Format appdata volume if not already formatted
+  ansible.builtin.command: mkfs.ext4 {{ appdata_volume_device }}
+  when: ansible_devices[appdata_volume_device | basename].partitions == {}
+  changed_when: true
+
+- name: Mount appdata volume
+  ansible.posix.mount:
+    path: "{{ appdata_path }}"
+    src: "{{ appdata_volume_device }}"
+    fstype: ext4
+    state: mounted

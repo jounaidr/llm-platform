@@ -4,6 +4,9 @@ model_volume_path: /models
 models:
   - codestral:22b
 
+# Application data
+appdata_path: /appdata
+
 # User mode for parallelism and auth settings
 user_mode: single # single/multi
 
