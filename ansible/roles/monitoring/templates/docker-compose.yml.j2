@@ -1,0 +1,41 @@
+services:
+  dcgm-exporter:
+    image: {{ dcgm_image }}
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    ports:
+      - "127.0.0.1:{{ dcgm_port }}:9400"
+    networks:
+      - monitoring
+
+  prometheus:
+    image: {{ prometheus_image }}
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:{{ prometheus_port }}:9090"
+    networks:
+      - monitoring
+
+  grafana:
+    image: {{ grafana_image }}
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD={{ grafana_admin_password }}
+      - GF_SERVER_ROOT_URL=%(protocol)s://%(domain)s/grafana/
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:{{ grafana_port }}:3000"
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    driver: bridge
+
+volumes:
+  grafana_data:
