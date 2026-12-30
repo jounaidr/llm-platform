@@ -1,0 +1,7 @@
+monitoring_dir: /opt/monitoring
+
+grafana_admin_password: admin
+
+dcgm_image: nvcr.io/nvidia/k8s/dcgm-exporter:3.3.5-3.4.0-ubuntu22.04
+prometheus_image: prom/prometheus:v2.51.0
+grafana_image: grafana/grafana:10.4.0
