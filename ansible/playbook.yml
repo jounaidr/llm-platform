@@ -1,4 +1,4 @@
-- hosts: llm_servers
+- hosts: llm_server
   become: true
   gather_facts: true
   roles:
