@@ -1,0 +1,4 @@
+ollama_image: ollama/ollama:latest
+ollama_container_name: ollama
+vllm_image: vllm/vllm-openai:latest
+vllm_container_name: vllm
