@@ -1,0 +1,6 @@
+galaxy_info:
+  role_name: web_ui
+  description: Open WebUI frontend for LLM interaction
+  min_ansible_version: "2.15"
+dependencies:
+  - role: model_server
