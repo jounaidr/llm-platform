@@ -1,0 +1,16 @@
+- name: Start vLLM container
+  community.docker.docker_container:
+    name: "{{ vllm_container_name }}"
+    image: "{{ vllm_image }}"
+    state: started
+    restart_policy: unless-stopped
+    volumes:
+      - "{{ model_volume_path }}:/root/.cache/huggingface"
+    ports:
+      - "{{ model_server_port }}:8000"
+    device_requests:
+      - driver: nvidia
+        count: -1
+        capabilities:
+          - - gpu
+    command: "--model {{ models | first }} --port 8000"

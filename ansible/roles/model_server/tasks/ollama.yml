@@ -7,7 +7,7 @@
     volumes:
       - "{{ model_volume_path }}:/root/.ollama"
     ports:
-      - "{{ ollama_port }}:11434"
+      - "{{ model_server_port }}:11434"
     device_requests:
       - driver: nvidia
         count: -1

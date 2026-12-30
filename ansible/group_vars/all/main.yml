@@ -8,12 +8,12 @@ models:
 user_mode: single # single/multi
 
 # Service ports
-ollama_port: 11434
+model_server_port: 11434
 webui_port: 3000
 grafana_port: 3001
 prometheus_port: 9090 # internal only
 dcgm_port: 9400 # internal only
 
-# Performance config per user_mode
+# Ollama performance config per user_mode
 ollama_ctx_size: 8192
 ollama_num_parallel: "{{ 1 if user_mode == 'single' else 4 }}"
