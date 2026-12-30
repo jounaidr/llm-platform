@@ -1,0 +1,21 @@
+- name: Start Ollama container
+  community.docker.docker_container:
+    name: "{{ ollama_container_name }}"
+    image: "{{ ollama_image }}"
+    state: started
+    restart_policy: unless-stopped
+    volumes:
+      - "{{ model_volume_path }}:/root/.ollama"
+    ports:
+      - "{{ ollama_port }}:11434"
+    device_requests:
+      - driver: nvidia
+        count: -1
+        capabilities:
+          - - gpu
+
+- name: Pull models
+  community.docker.docker_container_exec:
+    container: "{{ ollama_container_name }}"
+    command: ollama pull {{ item }}
+  loop: "{{ models }}"
