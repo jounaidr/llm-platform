@@ -3,14 +3,17 @@
     name: "nvidia-driver-{{ nvidia_driver_version }}"
     state: present
     update_cache: true
+  register: nvidia_driver_install
 
 - name: Reboot after driver install
   ansible.builtin.reboot:
     post_reboot_delay: 15
+  when: nvidia_driver_install.changed
 
 - name: Wait for VM connection
   ansible.builtin.wait_for_connection:
     timeout: 120
+  when: nvidia_driver_install.changed
 
 - name: Add NVIDIA container toolkit GPG key
   ansible.builtin.get_url:
@@ -22,7 +25,7 @@
   ansible.builtin.apt_repository:
     repo: >-
       deb [signed-by=/etc/apt/keyrings/nvidia-container-toolkit.asc]
-      https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /
+      https://nvidia.github.io/libnvidia-container/stable/deb/amd64 /
     filename: nvidia-container-toolkit
     state: present
 
