@@ -1,0 +1,6 @@
+galaxy_info:
+  role_name: model_server
+  description: LLM model server (Ollama/vLLM)
+  min_ansible_version: "2.15"
+dependencies:
+  - role: nvidia
