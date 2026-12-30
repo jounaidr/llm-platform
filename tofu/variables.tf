@@ -31,6 +31,14 @@ variable "model_volume_size" {
   default     = 100
 }
 
+# User data storage
+
+variable "appdata_volume_size" {
+  description = "Size in GB of the Cinder volume for application data"
+  type        = number
+  default     = 20
+}
+
 # Network
 
 variable "network" {
