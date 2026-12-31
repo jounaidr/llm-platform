@@ -39,3 +39,6 @@
   ansible.builtin.command: nvidia-ctk runtime configure --runtime=docker
   changed_when: true
   notify: Restart Docker
+
+- name: Flush handlers to ensure docker restart
+  ansible.builtin.meta: flush_handlers
