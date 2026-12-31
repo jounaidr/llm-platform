@@ -1,0 +1,3 @@
+caddy_image: caddy:2.8-alpine
+caddy_container_name: caddy
+caddy_config_dir: /opt/proxy
