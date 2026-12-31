@@ -8,5 +8,5 @@
       - "{{ appdata_path }}/webui:/app/backend/data"
     ports:
       - "127.0.0.1:{{ webui_port }}:8080"
-    environment:
+    env:
       OLLAMA_BASE_URL: "http://localhost:{{ model_server_port }}"
