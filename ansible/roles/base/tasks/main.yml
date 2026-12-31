@@ -41,9 +41,9 @@
     mode: "0755"
 
 - name: Format Cinder volume if not already formatted
-  ansible.builtin.command: mkfs.ext4 {{ model_volume_device }}
-  when: ansible_devices[model_volume_device | basename].partitions == {}
-  changed_when: true
+  community.general.filesystem:
+    fstype: ext4
+    dev: "{{ model_volume_device }}"
 
 - name: Mount Cinder volume for models
   ansible.posix.mount:
@@ -59,9 +59,9 @@
     mode: "0755"
 
 - name: Format appdata volume if not already formatted
-  ansible.builtin.command: mkfs.ext4 {{ appdata_volume_device }}
-  when: ansible_devices[appdata_volume_device | basename].partitions == {}
-  changed_when: true
+  community.general.filesystem:
+    fstype: ext4
+    dev: "{{ appdata_volume_device }}"
 
 - name: Mount appdata volume
   ansible.posix.mount:
