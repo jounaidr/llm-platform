@@ -2,6 +2,7 @@ services:
   dcgm-exporter:
     image: {{ dcgm_image }}
     runtime: nvidia
+    privileged: true
     environment:
       - NVIDIA_VISIBLE_DEVICES=all
     ports:
