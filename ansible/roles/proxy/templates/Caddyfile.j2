@@ -1,9 +1,9 @@
 {
-    local_certs
+    auto_https off
 }
 
 :443 {
-    tls internal
+    tls /etc/caddy/cert.pem /etc/caddy/key.pem
 
     route /grafana/* {
         uri strip_prefix /grafana

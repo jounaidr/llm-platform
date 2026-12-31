@@ -4,6 +4,17 @@
     state: directory
     mode: "0755"
 
+- name: Generate self-signed TLS certificate
+  ansible.builtin.command:
+    cmd: >
+      openssl req -x509 -newkey rsa:4096
+      -keyout {{ caddy_config_dir }}/key.pem
+      -out {{ caddy_config_dir }}/cert.pem
+      -days 3650 -nodes
+      -subj "/CN=llm-server"
+      -addext "subjectAltName=IP:{{ ansible_host }},DNS:localhost,IP:127.0.0.1"
+    creates: "{{ caddy_config_dir }}/cert.pem"
+
 - name: Template Caddyfile
   ansible.builtin.template:
     src: Caddyfile.j2
@@ -20,4 +31,6 @@
     network_mode: host
     volumes:
       - "{{ caddy_config_dir }}/Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "{{ caddy_config_dir }}/cert.pem:/etc/caddy/cert.pem:ro"
+      - "{{ caddy_config_dir }}/key.pem:/etc/caddy/key.pem:ro"
       - "{{ appdata_path }}/caddy:/data"

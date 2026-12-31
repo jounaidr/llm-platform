@@ -8,5 +8,7 @@
       - "{{ appdata_path }}/webui:/app/backend/data"
     ports:
       - "127.0.0.1:{{ webui_port }}:8080"
+    etc_hosts:
+      host.docker.internal: host-gateway
     env:
-      OLLAMA_BASE_URL: "http://localhost:{{ model_server_port }}"
+      OLLAMA_BASE_URL: "http://host.docker.internal:{{ model_server_port }}"
