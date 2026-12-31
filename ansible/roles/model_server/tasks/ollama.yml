@@ -5,8 +5,8 @@
     state: started
     restart_policy: unless-stopped
     env:
-      OLLAMA_NUM_PARALLEL: "{{ ollama_num_parallel }}"
-      OLLAMA_CTX_SIZE: "{{ ollama_ctx_size }}"
+      OLLAMA_NUM_PARALLEL: "{{ ollama_num_parallel | string }}"
+      OLLAMA_CTX_SIZE: "{{ ollama_ctx_size | string }}"
     volumes:
       - "{{ model_volume_path }}:/root/.ollama"
     ports:
