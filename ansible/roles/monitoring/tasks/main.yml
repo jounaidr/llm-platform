@@ -10,6 +10,22 @@
     - "{{ monitoring_dir }}/grafana/provisioning/dashboards"
     - "{{ monitoring_dir }}/grafana/dashboards"
 
+# grafana image runs as UID 472
+- name: Set Grafana data directory ownership
+  ansible.builtin.file:
+    path: "{{ appdata_path }}/grafana"
+    owner: "472"
+    group: "472"
+    state: directory
+
+# prometheus runs as nobody (65534)
+- name: Set Prometheus data directory ownership
+  ansible.builtin.file:
+    path: "{{ appdata_path }}/prometheus"
+    owner: "65534"
+    group: "65534"
+    state: directory
+
 - name: Template Prometheus config
   ansible.builtin.template:
     src: prometheus/prometheus.yml.j2
