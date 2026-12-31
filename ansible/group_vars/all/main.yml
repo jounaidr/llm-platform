@@ -10,6 +10,9 @@ appdata_path: /appdata
 # User mode for performance tuning (parallelism,context,etc)
 user_mode: single # single/multi
 
+# External hostname for Grafana root URL
+external_hostname: "{{ ansible_host }}"
+
 # Service ports
 model_server_port: 11434
 webui_port: 3000

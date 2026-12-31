@@ -23,7 +23,7 @@ services:
     image: {{ grafana_image }}
     environment:
       - GF_SECURITY_ADMIN_PASSWORD={{ grafana_admin_password }}
-      - GF_SERVER_ROOT_URL=%(protocol)s://%(domain)s/grafana/
+      - GF_SERVER_ROOT_URL=https://{{ external_hostname }}/grafana/
       - GF_SERVER_SERVE_FROM_SUB_PATH=true
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
