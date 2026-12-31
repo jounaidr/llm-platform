@@ -13,11 +13,11 @@ tofu/
 
 ansible/
 ├── playbook.yml
-├── group_vars/all/main.yml         # all shared config lives here
+├── group_vars/all/main.yml         # all shared config
 └── roles/
     ├── base/                       # Docker, volume mounts
     ├── nvidia/                     # drivers, container toolkit
-    ├── model_server/               # Ollama or vLLM
+    ├── model_server/               # Ollama/vLLM
     │   ├── tasks/ollama.yml
     │   └── tasks/vllm.yml
     ├── monitoring/                 # DCGM, Prometheus, Grafana
@@ -42,7 +42,7 @@ cd tofu && tofu init && tofu apply
 Configure the VM (inventory is generated automatically by tofu apply):
 
 ```
-cd ansible && ansible-playbook playbook.yml
+cd ansible && ansible-playbook playbook.yml --private-key /path/to/key
 ```
 
 ## Access

@@ -4,7 +4,7 @@
     image: "{{ ollama_image }}"
     state: started
     restart_policy: unless-stopped
-    environment:
+    env:
       OLLAMA_NUM_PARALLEL: "{{ ollama_num_parallel }}"
       OLLAMA_CTX_SIZE: "{{ ollama_ctx_size }}"
     volumes:
