@@ -6,7 +6,6 @@
     tls /etc/caddy/cert.pem /etc/caddy/key.pem
 
     route /grafana/* {
-        uri strip_prefix /grafana
         reverse_proxy localhost:{{ grafana_port }}
     }
 
